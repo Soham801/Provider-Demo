@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:provider_demo/home.dart';
+import 'package:provider_demo/list_provider.dart';
+import 'package:provider_demo/second.dart';
 
 void main() {
-  runApp(new MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -10,8 +13,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Home(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context)=> NumbersListProvider())
+      ],
+      child: const MaterialApp(
+        home: Home(),
+      ),
     );
   }
 }
